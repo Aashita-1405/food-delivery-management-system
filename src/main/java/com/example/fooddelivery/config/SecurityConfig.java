@@ -1,0 +1,113 @@
+
+package com.example.fooddelivery.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+@Configuration
+public class SecurityConfig {
+
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
+        this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+    }
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http)
+            throws Exception {
+
+        http
+            .csrf(csrf -> csrf.disable())
+
+            .sessionManagement(session -> session
+                .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+            )
+
+            .authorizeHttpRequests(auth -> auth
+
+                // PUBLIC ENDPOINTS
+                .requestMatchers(
+                    "/api/auth/register",
+                    "/api/auth/login",
+                    "/api/auth/refresh",
+                    "/swagger-ui/**",
+                    "/v3/api-docs/**"
+                ).permitAll()
+
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+
+                // FOOD MANAGEMENT
+
+                // CUSTOMER and ADMIN can view food
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/foods",
+                    "/api/foods/**"
+                ).hasAnyRole("CUSTOMER", "ADMIN")
+
+                // Only ADMIN can manage food
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/foods",
+                    "/api/foods/**"
+                ).hasRole("ADMIN")
+
+                .requestMatchers(
+                    HttpMethod.PUT,
+                    "/api/foods",
+                    "/api/foods/**"
+                ).hasRole("ADMIN")
+
+                .requestMatchers(
+                    HttpMethod.DELETE,
+                    "/api/foods",
+                    "/api/foods/**"
+                ).hasRole("ADMIN")
+
+                // ORDER MANAGEMENT
+
+                // CUSTOMER: Place an order
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/orders"
+                ).hasRole("CUSTOMER")
+
+                // CUSTOMER: View their own orders
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/orders/my-orders",
+                    "/api/orders/my-orders/**"
+                ).hasRole("CUSTOMER")
+
+                // ADMIN: View all orders
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/orders"
+                ).hasRole("ADMIN")
+
+                // ADMIN: View any order by ID
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/orders/*"
+                ).hasRole("ADMIN")
+
+                // ALL OTHER ENDPOINTS
+                .anyRequest().authenticated()
+            )
+
+            .addFilterBefore(
+                jwtAuthenticationFilter,
+                UsernamePasswordAuthenticationFilter.class
+            );
+
+        return http.build();
+    }
+}
