@@ -10,7 +10,7 @@ class FoodPriceCsvTest {
     @ParameterizedTest
     @CsvFileSource(
         resources = "/food-prices.csv",
-        numLinesToSkip = 0
+        numLinesToSkip = 1
     )
     void calculateFoodTotal(
             double price,

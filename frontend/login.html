@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign in to your Crave account.">
+  <title>Sign in — CRAVE</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/api.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/auth.js"></script>
+</head>
+<body>
+  <header class="site-header" data-site-header></header>
+  <main class="auth-shell">
+    <aside class="auth-aside"><div><span class="eyebrow">A seat at the table</span><h2>Your next favorite is waiting.</h2><p>Sign in to explore the live menu, save your cart, and keep up with your orders.</p></div></aside>
+    <section class="auth-content">
+      <form class="auth-form" data-auth-form="login" novalidate>
+        <span class="eyebrow">Welcome back</span>
+        <h1>Sign in</h1>
+        <p>Pick up right where your appetite left off.</p>
+        <div class="notice" data-form-notice role="status" hidden></div>
+        <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="password">Password</label><div class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required><button class="password-toggle" type="button" data-password-toggle="password" aria-label="Show password">Show</button></div></div>
+        <button class="button" type="submit">Sign in to Crave</button>
+        <p class="auth-switch">New to Crave? <a href="register.html">Create an account</a></p>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer" data-site-footer></footer>
+</body>
+</html>

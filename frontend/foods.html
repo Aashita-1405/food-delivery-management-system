@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the live Crave food menu.">
+  <title>Explore the menu — CRAVE</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/api.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/foods.js"></script>
+</head>
+<body>
+  <header class="site-header" data-site-header></header>
+  <main>
+    <section class="container page-intro">
+      <span class="eyebrow">The menu</span><h1>Good things, made to order.</h1>
+      <p>Explore dishes currently available from the Crave kitchen. Menu details and pricing are provided by the live catalog.</p>
+      <div class="toolbar">
+        <label class="search-field"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Search foods</span><input type="search" placeholder="Search dishes…" data-food-search></label>
+        <a class="button button--outline" href="cart.html">View cart <span data-cart-count>0</span></a>
+      </div>
+      <div class="food-grid" data-food-grid aria-live="polite"><p class="loading">Loading the menu…</p></div>
+    </section>
+  </main>
+  <footer class="site-footer" data-site-footer></footer>
+</body>
+</html>

@@ -1,0 +1,5 @@
+price,quantity,expectedOutcomes
+1000,5,5000
+7000,2,14000
+2000,4,8000
+2300,1,2300

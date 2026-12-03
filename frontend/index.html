@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffdf9">
+  <meta name="description" content="Discover dishes from your local Crave menu and order for delivery.">
+  <title>CRAVE — Good food, closer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/api.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/foods.js"></script>
+</head>
+<body>
+  <header class="site-header" data-site-header></header>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Good food, closer</span>
+          <h1>Make room for <span>something</span> delicious.</h1>
+          <p>Find your next favorite in the Crave menu. Fresh picks, easy ordering, and the good part delivered to your door.</p>
+          <div class="hero-actions">
+            <a class="button" href="foods.html">Explore the menu <span aria-hidden="true">→</span></a>
+            <a class="button button--outline" href="my-orders.html">Track your orders</a>
+          </div>
+          <div class="hero-note">
+            <span class="avatar-stack" aria-hidden="true"><span>🍋</span><span>🥑</span><span>🍅</span></span>
+            <span>Made for the meals you look forward to.</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Freshly prepared meal">
+          <div class="hero-photo"></div>
+          <div class="hero-badge">A little joy, on the way<span>Your next good meal starts here</span></div>
+          <span class="hero-spark" aria-hidden="true">✳</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">From the menu</span><h2>Find your next favorite</h2></div>
+          <a class="button button--outline" href="foods.html">View full menu <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="food-grid" data-food-grid aria-live="polite">
+          <p class="loading">Loading the menu…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">The Crave way</span><h2>Good food, no fuss.</h2></div>
+        </div>
+        <div class="feature-strip">
+          <article class="feature"><span class="feature-icon" aria-hidden="true">⌕</span><h3>Discover</h3><p>Browse the live menu and find something that sounds just right.</p></article>
+          <article class="feature"><span class="feature-icon" aria-hidden="true">＋</span><h3>Make it yours</h3><p>Build your cart with the dishes you want, then review everything before checkout.</p></article>
+          <article class="feature"><span class="feature-icon" aria-hidden="true">↗</span><h3>Order simply</h3><p>Place your order securely and revisit its details whenever you need.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container panel" style="display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fff2eb">
+        <div><span class="eyebrow">Ready when you are</span><h2 style="margin-bottom:8px">Let the good part begin.</h2><p class="muted" style="margin-bottom:0">Sign in to browse the current menu and start an order.</p></div>
+        <a class="button" href="login.html">Start exploring <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" data-site-footer></footer>
+</body>
+</html>

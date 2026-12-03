@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review Crave customer orders.">
+  <title>Manage orders — CRAVE</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/app.js"></script>
+  <script defer src="../js/admin.js"></script>
+</head>
+<body>
+  <header class="site-header" data-site-header></header>
+  <div class="admin-shell">
+    <aside class="admin-sidebar"><span class="eyebrow">Management</span><nav class="admin-menu" aria-label="Admin navigation"><a href="dashboard.html">Dashboard</a><a href="foods.html">Foods</a><a class="active" href="orders.html">Orders</a></nav></aside>
+    <main class="admin-main">
+      <span class="eyebrow">Fulfilment</span><h1>Orders</h1><p class="muted">Review order information returned by the backend and open an individual order for details.</p>
+      <div class="notice" data-admin-orders-notice role="status" hidden></div>
+      <div class="table-wrap" data-admin-orders>
+        <table><thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Total</th><th>Details</th></tr></thead><tbody><tr><td colspan="5" class="muted">Loading orders…</td></tr></tbody></table>
+      </div>
+      <div class="detail-view" data-order-detail hidden></div>
+    </main>
+  </div>
+  <footer class="site-footer" data-site-footer></footer>
+</body>
+</html>
