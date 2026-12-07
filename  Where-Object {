@@ -1,0 +1,70 @@
+ .gitignore                                         |  10 [32m+[m
+ README.md                                          |  50 [32m++++[m
+ .gitattributes => backend/.gitattributes           |   0
+ .../.mvn}/wrapper/maven-wrapper.properties         |   0
+ mvnw => backend/mvnw                               |   0
+ mvnw.cmd => backend/mvnw.cmd                       |   0
+ pom.xml => backend/pom.xml                         |   0
+ .../fooddelivery/FooddeliveryApplication.java      |   0
+ .../config/JwtAuthenticationFilter.java            |   0
+ .../example/fooddelivery/config/OpenAPIConfig.java |   0
+ .../fooddelivery/config/PasswordConfig.java        |   0
+ .../fooddelivery/config/SecurityConfig.java        |  28 [32m+[m[31m-[m
+ .../fooddelivery/controller/AuthController.java    |   0
+ .../fooddelivery/controller/FoodController.java    |   0
+ .../fooddelivery/controller/HealthController.java  |   0
+ .../fooddelivery/controller/OrderController.java   |   0
+ .../com/example/fooddelivery/dto/AuthResponse.java |   0
+ .../com/example/fooddelivery/dto/FoodRequest.java  |   0
+ .../com/example/fooddelivery/dto/FoodResponse.java |   0
+ .../com/example/fooddelivery/dto/LoginRequest.java |   0
+ .../example/fooddelivery/dto/LoginResponse.java    |   0
+ .../com/example/fooddelivery/dto/OrderRequest.java |   0
+ .../example/fooddelivery/dto/OrderResponse.java    |   0
+ .../fooddelivery/dto/RefreshTokenRequest.java      |   0
+ .../fooddelivery/dto/RefreshTokenResponse.java     |   0
+ .../example/fooddelivery/dto/RegisterRequest.java  |   0
+ .../java/com/example/fooddelivery/entity/Food.java |   0
+ .../com/example/fooddelivery/entity/FoodOrder.java |   0
+ .../com/example/fooddelivery/entity/OrderItem.java |   0
+ .../example/fooddelivery/entity/RefreshToken.java  |   0
+ .../java/com/example/fooddelivery/entity/Role.java |   0
+ .../java/com/example/fooddelivery/entity/User.java |   0
+ .../exception/FoodNotFoundException.java           |   0
+ .../exception/GlobalExceptionHandler.java          |   0
+ .../fooddelivery/repository/FoodRepository.java    |   0
+ .../repository/OrderItemRepository.java            |   0
+ .../fooddelivery/repository/OrderRepository.java   |   0
+ .../repository/RefreshTokenRepository.java         |   0
+ .../fooddelivery/repository/UserRepository.java    |   0
+ .../example/fooddelivery/service/AuthService.java  |   0
+ .../example/fooddelivery/service/FoodService.java  |   0
+ .../example/fooddelivery/service/JwtService.java   |   0
+ .../example/fooddelivery/service/OrderService.java |   0
+ .../fooddelivery/service/RefreshTokenService.java  |   0
+ .../src}/main/resources/application.properties     |   2 [31m-[m
+ .../com/example/fooddelivery/FoodPriceCsvTest.java |   2 [32m+[m[31m-[m
+ .../com/example/fooddelivery/FoodServiceTest.java  |   0
+ .../fooddelivery/FooddeliveryApplicationTests.java |   0
+ .../example/fooddelivery/resources/food-prices.csv |   5 [32m+[m
+ frontend/admin/dashboard.html                      |  30 [32m++[m
+ frontend/admin/foods.html                          |  40 [32m+++[m
+ frontend/admin/orders.html                         |  28 [32m++[m
+ frontend/cart.html                                 |  30 [32m++[m
+ frontend/checkout.html                             |  34 [32m+++[m
+ frontend/css/styles.css                            | 301 [32m+++++++++++++++++++++[m
+ frontend/foods.html                                |  28 [32m++[m
+ frontend/index.html                                |  76 [32m++++++[m
+ frontend/js/admin.js                               | 151 [32m+++++++++++[m
+ frontend/js/api.js                                 | 172 [32m++++++++++++[m
+ frontend/js/app.js                                 | 116 [32m++++++++[m
+ frontend/js/auth.js                                |  70 [32m+++++[m
+ frontend/js/cart.js                                |  65 [32m+++++[m
+ frontend/js/checkout.js                            |  83 [32m++++++[m
+ frontend/js/foods.js                               |  65 [32m+++++[m
+ frontend/js/orders.js                              |  27 [32m++[m
+ frontend/login.html                                |  32 [32m+++[m
+ frontend/my-orders.html                            |  21 [32m++[m
+ frontend/register.html                             |  34 [32m+++[m
+ .../com/example/fooddelivery/CalculatorTest.java   |  40 [31m---[m
+ 69 files changed, 1496 insertions(+), 44 deletions(-)

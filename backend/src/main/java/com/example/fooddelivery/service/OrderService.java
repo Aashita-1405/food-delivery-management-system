@@ -16,6 +16,8 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 
 @Service
@@ -48,11 +50,15 @@ public class OrderService {
                         "Authenticated user not found"));
     }
 
-    // Place a new order
+    // Place a new order with first-order discount
     @Transactional
     public OrderResponse placeOrder(OrderRequest request) {
 
         User user = getCurrentUser();
+
+        // Check whether this customer has ordered before
+        boolean hasPreviousOrder =
+                orderRepository.existsByUserEmail(user.getEmail());
 
         FoodOrder order = new FoodOrder();
 
@@ -61,7 +67,7 @@ public class OrderService {
         order.setDeliveryAddress(request.getDeliveryAddress());
         order.setStatus("PLACED");
 
-        double totalAmount = 0.0;
+        BigDecimal subtotal = BigDecimal.ZERO;
 
         for (OrderRequest.OrderItemRequest itemRequest
                 : request.getItems()) {
@@ -85,11 +91,38 @@ public class OrderService {
 
             order.addItem(item);
 
-            totalAmount += food.getPrice()
-                    * itemRequest.getQuantity();
+            BigDecimal itemTotal = BigDecimal.valueOf(food.getPrice())
+                    .multiply(BigDecimal.valueOf(itemRequest.getQuantity()));
+
+            subtotal = subtotal.add(itemTotal);
         }
 
-        order.setTotalAmount(totalAmount);
+        // Round subtotal to two decimal places
+        subtotal = subtotal.setScale(2, RoundingMode.HALF_UP);
+
+        // Calculate discount
+        double discountPercentage = hasPreviousOrder ? 0.0 : 10.0;
+
+        BigDecimal discountAmount;
+
+        if (discountPercentage > 0) {
+            discountAmount = subtotal
+                    .multiply(BigDecimal.valueOf(10))
+                    .divide(BigDecimal.valueOf(100), 2,
+                            RoundingMode.HALF_UP);
+        } else {
+            discountAmount = BigDecimal.ZERO.setScale(2);
+        }
+
+        // Calculate final payable amount
+        BigDecimal finalAmount = subtotal.subtract(discountAmount)
+                .setScale(2, RoundingMode.HALF_UP);
+
+        // Store all amounts in the order
+        order.setSubtotal(subtotal.doubleValue());
+        order.setDiscountPercentage(discountPercentage);
+        order.setDiscountAmount(discountAmount.doubleValue());
+        order.setTotalAmount(finalAmount.doubleValue());
 
         FoodOrder savedOrder = orderRepository.save(order);
 
@@ -159,10 +192,30 @@ public class OrderService {
                                 ))
                         .toList();
 
+        double subtotal = order.getSubtotal() != null
+                ? order.getSubtotal()
+                : order.getTotalAmount();
+
+        double discountPercentage =
+                order.getDiscountPercentage() != null
+                        ? order.getDiscountPercentage() : 0.0;
+
+        double discountAmount =
+                order.getDiscountAmount() != null
+                        ? order.getDiscountAmount() : 0.0;
+
+        String message = discountAmount > 0
+                ? "Congratulations! You received a 10% discount on your first order."
+                : "Welcome back! First-order discount is not applicable.";
+
         return new OrderResponse(
                 order.getId(),
+                message,
                 order.getCustomerName(),
                 order.getDeliveryAddress(),
+                subtotal,
+                discountPercentage,
+                discountAmount,
                 order.getTotalAmount(),
                 order.getStatus(),
                 items

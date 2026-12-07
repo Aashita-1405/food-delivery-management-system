@@ -48,6 +48,7 @@ public class AuthService {
 
         user.setName(request.getName());
         user.setEmail(request.getEmail());
+
         user.setPassword(
                 passwordEncoder.encode(request.getPassword()));
 
@@ -87,7 +88,7 @@ public class AuthService {
                 user.getRole().name()
         );
 
-        // Generate and store refresh token
+        // Generate and store refresh token hash in database
         String refreshToken =
                 refreshTokenService.createRefreshToken(user);
 

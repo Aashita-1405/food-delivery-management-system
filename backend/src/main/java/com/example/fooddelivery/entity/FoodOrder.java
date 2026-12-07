@@ -1,4 +1,3 @@
-
 package com.example.fooddelivery.entity;
 
 import jakarta.persistence.*;
@@ -16,6 +15,12 @@ public class FoodOrder {
     private String customerName;
 
     private String deliveryAddress;
+
+    private Double subtotal;
+
+    private Double discountPercentage;
+
+    private Double discountAmount;
 
     private Double totalAmount;
 
@@ -54,6 +59,30 @@ public class FoodOrder {
 
     public void setDeliveryAddress(String deliveryAddress) {
         this.deliveryAddress = deliveryAddress;
+    }
+
+    public Double getSubtotal() {
+        return subtotal;
+    }
+
+    public void setSubtotal(Double subtotal) {
+        this.subtotal = subtotal;
+    }
+
+    public Double getDiscountPercentage() {
+        return discountPercentage;
+    }
+
+    public void setDiscountPercentage(Double discountPercentage) {
+        this.discountPercentage = discountPercentage;
+    }
+
+    public Double getDiscountAmount() {
+        return discountAmount;
+    }
+
+    public void setDiscountAmount(Double discountAmount) {
+        this.discountAmount = discountAmount;
     }
 
     public Double getTotalAmount() {

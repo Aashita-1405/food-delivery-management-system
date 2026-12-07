@@ -104,6 +104,29 @@ public class SecurityConfig {
                     "/api/orders/*"
                 ).hasRole("ADMIN")
 
+                // CUSTOMER: Submit and view their own cancellation requests
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/cancellations/*"
+                ).hasRole("CUSTOMER")
+
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/cancellations/my-requests"
+                ).hasRole("CUSTOMER")
+
+                // ADMIN: Review cancellation requests
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/cancellations"
+                ).hasRole("ADMIN")
+
+                .requestMatchers(
+                    HttpMethod.PUT,
+                    "/api/cancellations/*/approve",
+                    "/api/cancellations/*/reject"
+                ).hasRole("ADMIN")
+
                 // ALL OTHER ENDPOINTS
                 .anyRequest().authenticated()
             )

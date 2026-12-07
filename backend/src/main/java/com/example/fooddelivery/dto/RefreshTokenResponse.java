@@ -1,4 +1,7 @@
+
 package com.example.fooddelivery.dto;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 public class RefreshTokenResponse {
 
@@ -23,6 +26,7 @@ public class RefreshTokenResponse {
         return accessToken;
     }
 
+    @JsonIgnore
     public String getRefreshToken() {
         return refreshToken;
     }

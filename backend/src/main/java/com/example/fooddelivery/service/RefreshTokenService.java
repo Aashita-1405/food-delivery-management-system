@@ -53,6 +53,11 @@ public class RefreshTokenService {
     // Hash refresh token using SHA-256
     private String hashToken(String rawToken) {
 
+        if (rawToken == null || rawToken.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Refresh token is missing");
+        }
+
         try {
             MessageDigest digest =
                     MessageDigest.getInstance("SHA-256");
@@ -77,7 +82,9 @@ public class RefreshTokenService {
 
         RefreshToken refreshToken = new RefreshToken();
 
+        // Store only the SHA-256 hash in the database
         refreshToken.setTokenHash(hashToken(rawToken));
+
         refreshToken.setUser(user);
 
         refreshToken.setExpiryDate(
@@ -87,6 +94,7 @@ public class RefreshTokenService {
 
         refreshTokenRepository.save(refreshToken);
 
+        // Return raw token for the HTTP-only cookie
         return rawToken;
     }
 
@@ -130,7 +138,7 @@ public class RefreshTokenService {
                 user.getRole().name()
         );
 
-        // Generate new refresh token
+        // Generate and save new refresh token
         String newRefreshToken = createRefreshToken(user);
 
         return new RefreshTokenResponse(
@@ -149,21 +157,20 @@ public class RefreshTokenService {
         refreshTokenRepository.save(refreshToken);
     }
 
-    // LOGOUT: Revoke a refresh token
+    // Logout and revoke refresh token
     @Transactional
     public void logout(String rawToken) {
 
-        String tokenHash = hashToken(rawToken);
-
         RefreshToken refreshToken = refreshTokenRepository
-                .findByTokenHash(tokenHash)
+                .findByTokenHash(hashToken(rawToken))
                 .orElseThrow(() -> new IllegalArgumentException(
                         "Invalid refresh token"));
 
-        if (!refreshToken.isRevoked()) {
-            refreshToken.setRevoked(true);
-            refreshTokenRepository.save(refreshToken);
+        if (refreshToken.isRevoked()) {
+            return;
         }
-    }
 
+        refreshToken.setRevoked(true);
+        refreshTokenRepository.save(refreshToken);
+    }
 }
