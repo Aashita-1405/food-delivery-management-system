@@ -46,6 +46,11 @@ public class JwtService {
         return extractAllClaims(token).getSubject();
     }
 
+    // Extract token issue time
+    public Date extractIssuedAt(String token) {
+        return extractAllClaims(token).getIssuedAt();
+    }
+
     // Extract all claims
     public Claims extractAllClaims(String token) {
         return Jwts.parser()

@@ -20,15 +20,17 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
 
-    private final AuthService authService;
-    private final RefreshTokenService refreshTokenService;
+        private final AuthService authService;
+        private final RefreshTokenService refreshTokenService;
 
+<<<<<<< HEAD
     @Value("${jwt.refresh-expiration}")
     private long refreshExpiration;
 
@@ -38,11 +40,15 @@ public class AuthController {
     public AuthController(
             AuthService authService,
             RefreshTokenService refreshTokenService) {
+=======
+        @Value("${jwt.refresh-expiration}")
+        private long refreshExpiration;
+>>>>>>> 83f084b (Add frontend and update food delivery system)
 
-        this.authService = authService;
-        this.refreshTokenService = refreshTokenService;
-    }
+        @Value("${jwt.cookie-secure:false}")
+        private boolean cookieSecure;
 
+<<<<<<< HEAD
     // Create refresh token cookie
     private ResponseCookie createRefreshCookie(String token) {
 
@@ -71,20 +77,38 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<AuthResponse> register(
             @Valid @RequestBody RegisterRequest request) {
+=======
+        public AuthController(
+                        AuthService authService,
+                        RefreshTokenService refreshTokenService) {
+>>>>>>> 83f084b (Add frontend and update food delivery system)
 
-        AuthResponse response = authService.register(request);
+                this.authService = authService;
+                this.refreshTokenService = refreshTokenService;
+        }
 
+<<<<<<< HEAD
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(response);
     }
+=======
+        // Create refresh token cookie
+        private ResponseCookie createRefreshCookie(String token) {
+>>>>>>> 83f084b (Add frontend and update food delivery system)
 
-    // LOGIN API
-    @PostMapping("/login")
-    public ResponseEntity<LoginResponse> login(
-            @Valid @RequestBody LoginRequest request) {
+                return ResponseCookie.from("refreshToken", token)
+                                .httpOnly(true)
+                                .secure(cookieSecure)
+                                .path("/api/auth")
+                                .sameSite("Lax")
+                                .maxAge(refreshExpiration / 1000)
+                                .build();
+        }
 
-        LoginResponse response = authService.login(request);
+        // Delete refresh token cookie
+        private ResponseCookie deleteRefreshCookie() {
 
+<<<<<<< HEAD
         ResponseCookie cookie =
                 createRefreshCookie(response.getRefreshToken());
 
@@ -144,4 +168,81 @@ public class AuthController {
                     .body("Invalid refresh token");
         }
     }
+=======
+                return ResponseCookie.from("refreshToken", "")
+                                .httpOnly(true)
+                                .secure(cookieSecure)
+                                .path("/api/auth")
+                                .sameSite("Lax")
+                                .maxAge(0)
+                                .build();
+        }
+
+        // REGISTER API
+        @PostMapping("/register")
+        public ResponseEntity<AuthResponse> register(
+                        @Valid @RequestBody RegisterRequest request) {
+
+                AuthResponse response = authService.register(request);
+
+                return ResponseEntity.status(HttpStatus.CREATED)
+                                .body(response);
+        }
+
+        // LOGIN API
+        @PostMapping("/login")
+        public ResponseEntity<LoginResponse> login(
+                        @Valid @RequestBody LoginRequest request) {
+
+                LoginResponse response = authService.login(request);
+
+                ResponseCookie cookie = createRefreshCookie(response.getRefreshToken());
+
+                return ResponseEntity.ok()
+                                .header(HttpHeaders.SET_COOKIE, cookie.toString())
+                                .body(response);
+        }
+
+        // REFRESH TOKEN API
+        @PostMapping("/refresh")
+        public ResponseEntity<RefreshTokenResponse> refresh(
+                        @CookieValue(name = "refreshToken", required = false) String refreshToken) {
+
+                if (refreshToken == null || refreshToken.isBlank()) {
+                        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                                        .build();
+                }
+
+                RefreshTokenResponse response = refreshTokenService.refreshAccessToken(refreshToken);
+
+                ResponseCookie cookie = createRefreshCookie(response.getRefreshToken());
+
+                return ResponseEntity.ok()
+                                .header(HttpHeaders.SET_COOKIE, cookie.toString())
+                                .body(response);
+        }
+
+        
+        // LOGOUT API
+        @SecurityRequirement(name = "Bearer Authentication")
+        @PostMapping("/logout")
+        public ResponseEntity<String> logout(
+                        Authentication authentication,
+                        @CookieValue(name = "refreshToken", required = false) String refreshToken) {
+
+                // Invalidate all existing access tokens
+                authService.logout(authentication.getName());
+
+                // Revoke refresh token
+                if (refreshToken != null && !refreshToken.isBlank()) {
+                        refreshTokenService.logout(refreshToken);
+                }
+
+                return ResponseEntity.ok()
+                                .header(
+                                                HttpHeaders.SET_COOKIE,
+                                                deleteRefreshCookie().toString())
+                                .body("Logout successful");
+        }
+>>>>>>> 83f084b (Add frontend and update food delivery system)
 }
