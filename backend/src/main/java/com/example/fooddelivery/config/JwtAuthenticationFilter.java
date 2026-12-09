@@ -1,4 +1,3 @@
-
 package com.example.fooddelivery.config;
 
 import com.example.fooddelivery.entity.User;
@@ -19,6 +18,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.Date;
 import java.util.List;
 
 @Component
@@ -61,7 +63,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
             // Authenticate only if not already authenticated
             if (email != null &&
-                SecurityContextHolder.getContext().getAuthentication() == null) {
+                    SecurityContextHolder.getContext().getAuthentication() == null) {
 
                 // Find user in database
                 User user = userRepository.findByEmail(email)
@@ -69,20 +71,47 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                 if (user != null && jwtService.isTokenValid(token, email)) {
 
+                    // Get JWT issue time
+                    Date issuedAt = jwtService.extractIssuedAt(token);
+
+                    if (issuedAt == null) {
+                        SecurityContextHolder.clearContext();
+                        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                        response.getWriter().write("Invalid access token");
+                        return;
+                    }
+
+                    // Get user's last logout time
+                    LocalDateTime lastLogoutAt = user.getLastLogoutAt();
+
+                    // Check whether token was issued before logout
+                    boolean tokenIssuedBeforeLogout = false;
+
+                    if (lastLogoutAt != null) {
+                        tokenIssuedBeforeLogout = !issuedAt.toInstant()
+                                .isAfter(lastLogoutAt.atZone(
+                                        ZoneId.systemDefault()).toInstant());
+                    }
+
+                    if (tokenIssuedBeforeLogout) {
+                        SecurityContextHolder.clearContext();
+
+                        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                        response.getWriter().write("You have been logged out. Please login again.");
+                        return;
+                    }
+
                     // Assign role authority
-                    List<SimpleGrantedAuthority> authorities =
-                            List.of(new SimpleGrantedAuthority(
-                                    "ROLE_" + user.getRole().name()));
+                    List<SimpleGrantedAuthority> authorities = List.of(new SimpleGrantedAuthority(
+                            "ROLE_" + user.getRole().name()));
 
                     // Create authentication object
-                    UsernamePasswordAuthenticationToken authentication =
-                            new UsernamePasswordAuthenticationToken(
-                                    user.getEmail(),
-                                    null,
-                                    authorities
-                            );
+                    UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
+                            user.getEmail(),
+                            null,
+                            authorities);
 
-                    // Store authentication in SecurityContext
+                    // Store authentication
                     SecurityContextHolder.getContext()
                             .setAuthentication(authentication);
                 }
@@ -94,7 +123,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         // Continue filter chain
         System.out.println("JWT FILTER: Authentication = " +
-        SecurityContextHolder.getContext().getAuthentication());
+                SecurityContextHolder.getContext().getAuthentication());
         filterChain.doFilter(request, response);
     }
 }
