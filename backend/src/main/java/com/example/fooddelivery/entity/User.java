@@ -27,6 +27,17 @@ public class User {
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
+    @Column
+    private LocalDateTime lastLogoutAt;
+
+    public LocalDateTime getLastLogoutAt() {
+        return lastLogoutAt;
+    }
+
+    public void setLastLogoutAt(LocalDateTime lastLogoutAt) {
+        this.lastLogoutAt = lastLogoutAt;
+    }
+
     public User() {
     }
 
