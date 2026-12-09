@@ -75,6 +75,20 @@ public class FoodService {
         return convertToResponse(updatedFood);
     }
 
+    // PATCH - Update food availability only
+    public FoodResponse updateAvailability(Long id, boolean available) {
+
+        Food food = foodRepository.findById(id)
+                .orElseThrow(() -> new FoodNotFoundException(
+                        "Food not found with ID: " + id));
+
+        food.setAvailable(available);
+
+        Food updatedFood = foodRepository.save(food);
+
+        return convertToResponse(updatedFood);
+    }
+
     // DELETE - Remove food
     public void deleteFood(Long id) {
 

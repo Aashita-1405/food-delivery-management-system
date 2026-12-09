@@ -29,112 +29,120 @@ public class SecurityConfig {
             throws Exception {
 
         http
-            .csrf(csrf -> csrf.disable())
-            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+                .csrf(csrf -> csrf.disable())
+                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
 
-            .sessionManagement(session -> session
-                .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-            )
+                .sessionManagement(session -> session
+                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 
-            .authorizeHttpRequests(auth -> auth
+                .authorizeHttpRequests(auth -> auth
 
-                // PUBLIC ENDPOINTS
-                .requestMatchers(
-                    "/api/auth/register",
-                    "/api/auth/login",
-                    "/api/auth/refresh",
-                    "/swagger-ui/**",
-                    "/v3/api-docs/**"
-                ).permitAll()
+                        // PUBLIC ENDPOINTS
+                        .requestMatchers(
+                                "/api/auth/register",
+                                "/api/auth/login",
+                                "/api/auth/refresh",
+                                "/swagger-ui/**",
+                                "/v3/api-docs/**")
+                        .permitAll()
 
-                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
-                // FOOD MANAGEMENT
+                        // FOOD MANAGEMENT
 
-                // CUSTOMER and ADMIN can view food
-                .requestMatchers(
-                    HttpMethod.GET,
-                    "/api/foods",
-                    "/api/foods/**"
-                ).permitAll()
+                        // CUSTOMER and ADMIN can view food
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/foods",
+                                "/api/foods/**")
+                        .permitAll()
 
-                // Only ADMIN can manage food
-                .requestMatchers(
-                    HttpMethod.POST,
-                    "/api/foods",
-                    "/api/foods/**"
-                ).hasRole("ADMIN")
+                        // Only ADMIN can manage food
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/foods",
+                                "/api/foods/**")
+                        .hasRole("ADMIN")
 
-                .requestMatchers(
-                    HttpMethod.PUT,
-                    "/api/foods",
-                    "/api/foods/**"
-                ).hasRole("ADMIN")
+                        .requestMatchers(
+                                HttpMethod.PUT,
+                                "/api/foods",
+                                "/api/foods/**")
+                        .hasRole("ADMIN")
 
-                .requestMatchers(
-                    HttpMethod.DELETE,
-                    "/api/foods",
-                    "/api/foods/**"
-                ).hasRole("ADMIN")
+                        .requestMatchers(
+                                HttpMethod.DELETE,
+                                "/api/foods",
+                                "/api/foods/**")
+                        .hasRole("ADMIN")
 
-                // ORDER MANAGEMENT
+                        .requestMatchers(
+                                HttpMethod.PATCH,
+                                "/api/foods/**")
+                        .hasRole("ADMIN")
 
-                // CUSTOMER: Place an order
-                .requestMatchers(
-                    HttpMethod.POST,
-                    "/api/orders"
-                ).hasRole("CUSTOMER")
+                        // ORDER MANAGEMENT
 
-                // CUSTOMER: View their own orders
-                .requestMatchers(
-                    HttpMethod.GET,
-                    "/api/orders/my-orders",
-                    "/api/orders/my-orders/**"
-                ).hasRole("CUSTOMER")
+                        // CUSTOMER: Place an order
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/orders")
+                        .hasRole("CUSTOMER")
 
-                // ADMIN: View all orders
-                .requestMatchers(
-                    HttpMethod.GET,
-                    "/api/orders"
-                ).hasRole("ADMIN")
+                        // CUSTOMER: View their own orders
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/orders/my-orders",
+                                "/api/orders/my-orders/**")
+                        .hasRole("CUSTOMER")
 
-                // ADMIN: View any order by ID
-                .requestMatchers(
-                    HttpMethod.GET,
-                    "/api/orders/*"
-                ).hasRole("ADMIN")
+                        // ADMIN: View all orders
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/orders")
+                        .hasRole("ADMIN")
 
-                // CUSTOMER: Submit and view their own cancellation requests
-                .requestMatchers(
-                    HttpMethod.POST,
-                    "/api/cancellations/*"
-                ).hasRole("CUSTOMER")
+                        // ADMIN: View any order by ID
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/orders/*")
+                        .hasRole("ADMIN")
 
-                .requestMatchers(
-                    HttpMethod.GET,
-                    "/api/cancellations/my-requests"
-                ).hasRole("CUSTOMER")
+                        // ADMIN: Update order status
+                        .requestMatchers(
+                                HttpMethod.PATCH,
+                                "/api/orders/*/status")
+                        .hasRole("ADMIN")
 
-                // ADMIN: Review cancellation requests
-                .requestMatchers(
-                    HttpMethod.GET,
-                    "/api/cancellations"
-                ).hasRole("ADMIN")
+                        // CUSTOMER: Submit and view their own cancellation requests
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/cancellations/*")
+                        .hasRole("CUSTOMER")
 
-                .requestMatchers(
-                    HttpMethod.PUT,
-                    "/api/cancellations/*/approve",
-                    "/api/cancellations/*/reject"
-                ).hasRole("ADMIN")
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/cancellations/my-requests")
+                        .hasRole("CUSTOMER")
 
-                // ALL OTHER ENDPOINTS
-                .anyRequest().authenticated()
-            )
+                        // ADMIN: Review cancellation requests
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/cancellations")
+                        .hasRole("ADMIN")
 
-            .addFilterBefore(
-                jwtAuthenticationFilter,
-                UsernamePasswordAuthenticationFilter.class
-            );
+                        .requestMatchers(
+                                HttpMethod.PUT,
+                                "/api/cancellations/*/approve",
+                                "/api/cancellations/*/reject")
+                        .hasRole("ADMIN")
+
+                        // ALL OTHER ENDPOINTS
+                        .anyRequest().authenticated())
+
+                .addFilterBefore(
+                        jwtAuthenticationFilter,
+                        UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
@@ -148,14 +156,13 @@ public class SecurityConfig {
                 "http://localhost:5500",
                 "http://127.0.0.1:5500"));
         configuration.setAllowedMethods(
-                List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+                List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(
                 List.of("Authorization", "Content-Type"));
         configuration.setAllowCredentials(false);
         configuration.setMaxAge(3600L);
 
-        UrlBasedCorsConfigurationSource source =
-                new UrlBasedCorsConfigurationSource();
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
         return source;
     }
