@@ -3,6 +3,7 @@ package com.example.fooddelivery.controller;
 
 import com.example.fooddelivery.dto.OrderRequest;
 import com.example.fooddelivery.dto.OrderResponse;
+import com.example.fooddelivery.dto.OrderStatusUpdateRequest;
 import com.example.fooddelivery.service.OrderService;
 
 import jakarta.validation.Valid;
@@ -67,5 +68,18 @@ public class OrderController {
 
         return ResponseEntity.ok(
                 orderService.getOrderById(id));
+    }
+
+    // ADMIN: Update order status
+    @PatchMapping("/{id}/status")
+    public ResponseEntity<OrderResponse> updateOrderStatus(
+            @PathVariable Long id,
+            @Valid @RequestBody OrderStatusUpdateRequest request) {
+
+        OrderResponse response = orderService.updateOrderStatus(
+                id,
+                request.getStatus());
+
+        return ResponseEntity.ok(response);
     }
 }

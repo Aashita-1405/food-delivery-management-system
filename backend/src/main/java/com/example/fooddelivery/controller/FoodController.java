@@ -57,6 +57,15 @@ public class FoodController {
         return foodService.updateFood(id, request);
     }
 
+    // PATCH - Update food availability only
+    @PatchMapping("/{id}/availability")
+    public FoodResponse updateAvailability(
+            @PathVariable Long id,
+            @RequestParam boolean available) {
+
+        return foodService.updateAvailability(id, available);
+    }
+
     // DELETE - Remove food
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteFood(@PathVariable Long id) {
